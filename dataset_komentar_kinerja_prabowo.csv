@@ -1,0 +1,51 @@
+﻿id,tanggal,platform,topik,komentar,sentimen
+1,2025-01-15,TikTok,Pemberantasan Korupsi,"Baru beberapa bulan menjabat udah banyak kasus korupsi besar yang dibongkar, mantap ketegasannya Pak Prabowo.",Positif
+2,2025-02-03,X,Pertahanan & Diplomasi,"Diplomasi luar negeri Indonesia makin disegani di era Prabowo, posisi kita di forum global kelihatan lebih kuat.",Positif
+3,2025-02-18,YouTube,Program MBG,"Anak saya di SD sudah dapat makan bergizi gratis minggu ini, menunya lumayan lengkap dan sangat membantu orang tua.",Positif
+4,2025-03-10,TikTok,Pemberantasan Korupsi,"Merem dikit ada aja pejabat korup yang ketangkep, semoga konsisten terus sampai akhir periode.",Positif
+5,2025-04-02,Quora,Kepemimpinan,"Sebagai pelaku usaha di bidang logistik, saya melihat gaya kepemimpinan yang cepat mengambil keputusan dan minim basa-basi.",Positif
+6,2025-04-22,Instagram,Program MBG,Program makan bergizi gratis ini efek ekonominya terasa ke petani sayur dan peternak ayam lokal di daerah kami.,Positif
+7,2025-05-14,YouTube,Ketahanan Pangan,"Fokus ke swasembada pangan itu langkah tepat banget, jangan sampai kita terus-terusan bergantung sama impor beras.",Positif
+8,2025-06-01,X,Pertahanan & Diplomasi,"Modernisasi alutsista berjalan cepat dan transparan, penting banget buat menjaga kedaulatan maritim kita.",Positif
+9,2025-07-08,TikTok,Kepemimpinan,"Baru kali ini lihat pemimpin yang omongannya dipegang, janji kampanye satu per satu mulai jalan.",Positif
+10,2025-08-19,YouTube,Hilirisasi,"Kelanjutan hilirisasi mineral dan perkebunan bikin nilai tambah ekspor kita naik, harus terus dikawal.",Positif
+11,2025-09-05,Instagram,Pemberantasan Korupsi,Dukung penuh langkah tegas pemerintah menyikat mafia migas dan tambang ilegal yang merugikan negara triliunan.,Positif
+12,2025-10-12,Quora,Pertahanan & Diplomasi,"Pendekatan bebas aktif yang dijalankan Prabowo cukup cerdas, bisa merangkul blok barat sekaligus BRICS tanpa kehilangan kedaulatan.",Positif
+13,2025-11-20,YouTube,Program MBG,"Di daerah terpencil, program MBG ini beneran menolong anak-anak sekolah yang biasanya berangkat tanpa sarapan.",Positif
+14,2026-01-11,TikTok,Ketahanan Pangan,"Harga gabah di tingkat petani sekarang lebih terjaga, semoga distribusi pupuk subsidi juga makin lancar.",Positif
+15,2026-03-04,X,Kepemimpinan,"Salut sama respons cepat pemerintah waktu penanganan bencana kemarin, koordinasi antar kementerian terlihat rapi.",Positif
+16,2026-05-17,Instagram,Hilirisasi,"Pabrik pengolahan dalam negeri mulai banyak menyerap tenaga kerja lokal, ini baru dampak nyata.",Positif
+17,2026-07-22,YouTube,Pemberantasan Korupsi,"Penegakan hukum terhadap kasus korupsi BUMN menunjukkan tidak ada yang kebal hukum, lanjutkan Pak!",Positif
+18,2025-01-28,X,Struktur Kabinet,"Kabinet terlalu gendut, banyak kementerian dipecah-pecah tapi dampaknya ke masyarakat bawah belum terasa signifikan.",Negatif
+19,2025-02-14,Quora,Ekonomi & Anggaran,"Disiplin fiskal mulai mengkhawatirkan, belanja negara membengkak sementara penerimaan pajak lagi seret.",Negatif
+20,2025-03-01,X,Gaya Komunikasi,"Sangat disayangkan kepala negara merespons kritik publik dengan kata-kata kasar seperti 'ndasmu', tidak mencerminkan etika pemimpin.",Negatif
+21,2025-03-25,YouTube,Program MBG,"Kasus keracunan siswa akibat makan bergizi gratis harusnya jadi evaluasi total, pengawasan dapur dan standar gizinya masih parah.",Negatif
+22,2025-04-11,X,Ekonomi & Investasi,"Retorika pemerintah kadang kurang ramah pasar, bikin investor asing ragu dan IHSG sempat tertekan cukup dalam.",Negatif
+23,2025-05-03,Quora,Pemberantasan Korupsi,"Wacana pemaafan koruptor asal mengembalikan uang negara itu blunder besar, nanti malah tidak ada efek jera sama sekali.",Negatif
+24,2025-05-29,TikTok,Ekonomi & Anggaran,"Efisiensi anggaran dilakukan di mana-mana, tapi kenapa biaya operasional kabinet yang gemuk malah dibiarkan?",Negatif
+25,2025-06-15,X,Program MBG,Anggaran MBG terlalu besar sampai memotong pos penting lain seperti pendidikan tinggi dan infrastruktur dasar.,Negatif
+26,2025-07-02,Instagram,Ekonomi & Investasi,"Daya beli kelas menengah makin turun, harga kebutuhan pokok naik terus tapi belum ada terobosan konkret di sektor riil.",Negatif
+27,2025-08-08,YouTube,Struktur Kabinet,"Banyak posisi wakil menteri dan staf khusus yang kesannya cuma bagi-bagi kursi koalisi, minim prestasi.",Negatif
+28,2025-09-14,X,Gaya Komunikasi,"Setiap kali dikritik soal kebijakan ekonomi, juru bicara dan pejabatnya malah defensif bukan kasih data transparan.",Negatif
+29,2025-10-21,Quora,Ekonomi & Investasi,"Sebagai UMKM, kami masih kesulitan akses modal dan aturan pajak makin ketat, belum terasa keberpihakan nyata.",Negatif
+30,2025-11-30,TikTok,Program MBG,"Di sekolah anak saya porsi makanannya makin kecil dan menunya kurang bervariasi, rawan dikorupsi di tingkat vendor.",Negatif
+31,2026-01-25,X,Ekonomi & Anggaran,Utang negara terus bertambah sementara proyek-proyek besar belum jelas return ekonominya dalam jangka pendek.,Negatif
+32,2026-04-10,YouTube,Gaya Komunikasi,"Tolong tim komunikasi istana dibenahi, sering banget pernyataan antar menteri saling bertabrakan dan bikin publik bingung.",Negatif
+33,2026-06-19,X,Struktur Kabinet,"Sudah hampir dua tahun menjabat, beberapa menteri jelas-jelas underperform tapi belum juga di-reshuffle.",Negatif
+34,2026-08-27,Quora,Ekonomi & Investasi,"Gelombang PHK di sektor manufaktur masih terjadi, pemerintah seharusnya lebih fokus menciptakan lapangan kerja formal.",Negatif
+35,2025-01-20,YouTube,Program MBG,"Program makan bergizi gratis idenya bagus, tapi kita lihat dulu implementasi dan transparansi anggarannya setahun ke depan.",Netral
+36,2025-02-27,Quora,Struktur Kabinet,"Kabinet besar memang memakan biaya, tapi kalau koordinasinya bisa cepat dan target tercapai mungkin masih bisa dimaklumi.",Netral
+37,2025-03-18,X,Ekonomi & Anggaran,"Efisiensi APBN ada sisi baiknya untuk memangkas rapat yang tidak perlu, tinggal pastikan layanan publik tidak ikut terganggu.",Netral
+38,2025-04-30,Instagram,Ketahanan Pangan,"Target swasembada pangan sangat ambisius, keberhasilannya bakal sangat bergantung pada cuaca dan infrastruktur irigasi.",Netral
+39,2025-06-09,YouTube,Pertahanan & Diplomasi,"Indonesia gabung ke berbagai forum ekonomi internasional itu hal biasa dalam diplomasi, yang penting realisasi perdagangannya.",Netral
+40,2025-07-19,X,Pemberantasan Korupsi,"Penangkapan koruptor memang ramai diberitakan, tapi publik juga menunggu apakah RUU Perampasan Aset benar-benar disahkan.",Netral
+41,2025-08-24,Quora,Ekonomi & Investasi,"Kondisi ekonomi global memang sedang melambat, jadi wajar kalau pertumbuhan kita ikut tertahan meski kebijakan domestik tetap perlu diperbaiki.",Netral
+42,2025-09-29,TikTok,Program MBG,"Ada daerah yang pelaksanaan MBG-nya rapi banget, ada juga yang masih berantakan. Kuncinya ada di pengawasan pemda.",Netral
+43,2025-11-05,X,Kepemimpinan,"Survei kepuasan publik masih di kisaran 70 persenan, tapi di media sosial kritiknya cukup kencang, kontrasnya menarik untuk diamati.",Netral
+44,2026-01-09,YouTube,Hilirisasi,"Hilirisasi memang meningkatkan nilai ekspor, namun aspek lingkungan dan kesejahteraan masyarakat sekitar tambang juga perlu diseimbangkan.",Netral
+45,2026-02-16,Quora,Gaya Komunikasi,"Gaya bicara Prabowo memang dari dulu lugas dan blak-blakan, sebagian orang suka karena dianggap tegas, sebagian lagi merasa kurang pas.",Netral
+46,2026-04-28,Instagram,Ekonomi & Anggaran,Menunggu laporan realisasi APBN semester pertama untuk melihat apakah defisit masih dalam batas aman sesuai undang-undang.,Netral
+47,2026-06-03,X,Struktur Kabinet,"Isu reshuffle kabinet mulai santer terdengar, kita tunggu saja apakah evaluasi kinerja menteri benar-benar dilakukan secara objektif.",Netral
+48,2026-07-14,YouTube,Ketahanan Pangan,"Program cetak sawah baru masih dalam tahap pengerjaan, hasilnya baru bisa dievaluasi secara objektif setelah beberapa kali musim panen.",Netral
+49,2026-09-02,Quora,Kepemimpinan,"Setiap pemerintahan punya plus minus; di bidang pertahanan terlihat kuat, sementara di sektor ekonomi riil masih butuh pembuktian lebih lanjut.",Netral
+50,2026-10-15,X,Program MBG,"Evaluasi teknis distribusi MBG sudah mulai dilakukan pemerintah, semoga ke depan kualitas makanan di semua provinsi bisa merata.",Netral
