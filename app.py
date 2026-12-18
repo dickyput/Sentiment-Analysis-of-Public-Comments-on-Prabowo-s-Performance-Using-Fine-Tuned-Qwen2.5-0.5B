@@ -25,7 +25,6 @@ def load_data():
         df = pd.read_csv("dataset_komentar_kinerja_prabowo.csv")
         return df
     except FileNotFoundError:
-        # Data bawaan jika file CSV belum terbaca
         data_awal = {
             "Komentar": [f"Contoh komentar publik nomor {i}" for i in range(1, 51)],
             "Sentimen": (["Positif"] * 20) + (["Netral"] * 15) + (["Negatif"] * 15)
@@ -38,7 +37,13 @@ def cari_kolom_sentimen(df):
             return col
     return None
 
-# Simpan dataframe di session_state agar edit/tambah/hapus baris tersimpan selama sesi aktif
+def cari_kolom_komentar(df):
+    for col in df.columns:
+        if col.lower() in ["komentar", "text", "teks", "ulasan", "comment"]:
+            return col
+    return df.columns[0]
+
+# Simpan dataframe di session_state
 if "df_editable" not in st.session_state:
     st.session_state.df_editable = load_data()
 
@@ -82,19 +87,44 @@ with tab1:
 # Tab 2: Eksplorasi Dataset
 with tab2:
     st.header("Data Komentar Publik")
-    st.write(
-        "Tampilan awal diatur sebanyak 50 baris. Anda dapat mengubah jumlah baris yang "
-        "ditampilkan, menambah atau mengurangi baris, serta mengisi/mengubah nilai "
-        "Positif, Netral, dan Negatif secara langsung pada tabel di bawah."
-    )
-
     df_saat_ini = st.session_state.df_editable
     label_col = cari_kolom_sentimen(df_saat_ini)
+    komentar_col = cari_kolom_komentar(df_saat_ini)
 
-    # Kontrol jumlah baris tampilan
-    col_ctrl1, col_ctrl2, col_ctrl3 = st.columns([2, 1, 1])
+    # Form Tambah Baris Baru (bisa langsung tekan Enter / klik Tambah)
+    st.markdown("### Tambah Baris Baru")
+    with st.form("form_tambah_baris", clear_on_submit=True):
+        c_in1, c_in2, c_in3 = st.columns([4, 2, 1])
+        with c_in1:
+            teks_baru = st.text_input("Teks komentar baru:")
+        with c_in2:
+            sentimen_baru = st.selectbox("Sentimen:", ["Positif", "Netral", "Negatif"])
+        with c_in3:
+            st.write("")
+            st.write("")
+            tombol_tambah = st.form_submit_button("Tambah")
+
+        if tombol_tambah:
+            if teks_baru.strip():
+                baris_baru = {col: "" for col in df_saat_ini.columns}
+                baris_baru[komentar_col] = teks_baru.strip()
+                if label_col is not None:
+                    baris_baru[label_col] = sentimen_baru
+                st.session_state.df_editable = pd.concat(
+                    [df_saat_ini, pd.DataFrame([baris_baru])],
+                    ignore_index=True
+                )
+                st.session_state.jumlah_baris = len(st.session_state.df_editable)
+                st.success("Baris baru berhasil ditambahkan.")
+                st.rerun()
+            else:
+                st.warning("Isi teks komentar terlebih dahulu.")
+
+    # Kontrol jumlah baris tampilan & hapus baris terakhir
+    st.markdown("### Kontrol Tampilan Baris")
+    col_ctrl1, col_ctrl2, col_ctrl3, col_ctrl4 = st.columns([2, 1, 1, 1])
     with col_ctrl1:
-        max_baris = max(len(df_saat_ini), 1)
+        max_baris = max(len(st.session_state.df_editable), 1)
         jumlah_tampil = st.number_input(
             "Jumlah baris yang ditampilkan:",
             min_value=1,
@@ -106,10 +136,18 @@ with tab2:
     with col_ctrl2:
         st.write("")
         st.write("")
+        if st.button("Hapus Baris Terakhir"):
+            if len(st.session_state.df_editable) > 1:
+                st.session_state.df_editable = st.session_state.df_editable.iloc[:-1].reset_index(drop=True)
+                st.session_state.jumlah_baris = min(st.session_state.jumlah_baris, len(st.session_state.df_editable))
+                st.rerun()
+    with col_ctrl3:
+        st.write("")
+        st.write("")
         if st.button("Reset ke 50 Baris"):
             st.session_state.jumlah_baris = 50
             st.rerun()
-    with col_ctrl3:
+    with col_ctrl4:
         st.write("")
         st.write("")
         if st.button("Reset Data Awal"):
@@ -117,12 +155,11 @@ with tab2:
             st.session_state.jumlah_baris = 50
             st.rerun()
 
-    # Ringkasan jumlah Positif, Netral, Negatif (diisi sendiri / mengikuti tabel)
+    # Ringkasan jumlah Positif, Netral, Negatif
     st.markdown("### Ringkasan Jumlah Sentimen")
+    df_ditampilkan = st.session_state.df_editable.head(st.session_state.jumlah_baris)
     if label_col is not None:
-        df_ditampilkan = df_saat_ini.head(st.session_state.jumlah_baris)
         seri_label = df_ditampilkan[label_col].astype(str).str.strip().str.lower()
-
         jml_pos = int((seri_label == "positif").sum())
         jml_net = int((seri_label == "netral").sum())
         jml_neg = int((seri_label == "negatif").sum())
@@ -135,17 +172,11 @@ with tab2:
     else:
         st.info("Kolom label sentimen tidak terdeteksi otomatis. Pastikan ada kolom bernama Sentimen atau Label.")
 
-    st.markdown("### Tabel Data (Dapat Diedit, Tambah, dan Hapus Baris)")
-    st.caption(
-        "Gunakan ikon tambah di baris paling bawah tabel untuk menambah baris baru, "
-        "atau pilih baris lalu tekan tombol Delete pada keyboard untuk menghapus baris."
-    )
+    # Tabel Data
+    st.markdown("### Tabel Data (Klik Sel untuk Mengubah)")
+    df_potong = st.session_state.df_editable.head(st.session_state.jumlah_baris).copy()
+    df_sisa = st.session_state.df_editable.iloc[st.session_state.jumlah_baris:].copy()
 
-    # Potong data sesuai jumlah baris yang dipilih untuk diedit
-    df_potong = df_saat_ini.head(st.session_state.jumlah_baris).copy()
-    df_sisa = df_saat_ini.iloc[st.session_state.jumlah_baris:].copy()
-
-    # Konfigurasi dropdown untuk kolom sentimen jika terdeteksi
     column_config = {}
     if label_col is not None:
         column_config[label_col] = st.column_config.SelectboxColumn(
@@ -162,10 +193,9 @@ with tab2:
         key="editor_dataset"
     )
 
-    # Simpan kembali hasil edit ke session_state
     st.session_state.df_editable = pd.concat([edited_potong, df_sisa], ignore_index=True)
 
-    # Grafik distribusi berdasarkan data yang ditampilkan
+    # Grafik distribusi
     if label_col is not None:
         st.markdown("### Distribusi Kelas Sentimen (Berdasarkan Baris yang Ditampilkan)")
         seri_edit = edited_potong[label_col].astype(str).str.strip().str.lower()
