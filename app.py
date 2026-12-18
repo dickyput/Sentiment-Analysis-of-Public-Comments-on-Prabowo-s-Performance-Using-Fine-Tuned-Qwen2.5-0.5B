@@ -1,6 +1,5 @@
 import streamlit as st
 import pandas as pd
-import numpy as np
 
 # Konfigurasi halaman tanpa ikon
 st.set_page_config(
@@ -26,9 +25,25 @@ def load_data():
         df = pd.read_csv("dataset_komentar_kinerja_prabowo.csv")
         return df
     except FileNotFoundError:
-        return None
+        # Data bawaan jika file CSV belum terbaca
+        data_awal = {
+            "Komentar": [f"Contoh komentar publik nomor {i}" for i in range(1, 51)],
+            "Sentimen": (["Positif"] * 20) + (["Netral"] * 15) + (["Negatif"] * 15)
+        }
+        return pd.DataFrame(data_awal)
 
-df = load_data()
+def cari_kolom_sentimen(df):
+    for col in df.columns:
+        if col.lower() in ["label", "sentimen", "sentiment", "kelas"]:
+            return col
+    return None
+
+# Simpan dataframe di session_state agar edit/tambah/hapus baris tersimpan selama sesi aktif
+if "df_editable" not in st.session_state:
+    st.session_state.df_editable = load_data()
+
+if "jumlah_baris" not in st.session_state:
+    st.session_state.jumlah_baris = 50
 
 # Navigasi Tab tanpa ikon
 tab1, tab2, tab3 = st.tabs([
@@ -39,10 +54,11 @@ tab1, tab2, tab3 = st.tabs([
 
 # Tab 1: Ringkasan Eksperimen
 with tab1:
+    df_aktif = st.session_state.df_editable
     st.header("Perbandingan Performa Model")
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Model Dasar", "Qwen2.5-0.5B")
-    col2.metric("Jumlah Sampel", "50" if df is None else str(len(df)))
+    col2.metric("Jumlah Sampel", str(len(df_aktif)))
     col3.metric("F1-Score Tertinggi", "87%")
     col4.metric("Skenario Terbaik", "Full Fine-Tuning")
 
@@ -66,26 +82,111 @@ with tab1:
 # Tab 2: Eksplorasi Dataset
 with tab2:
     st.header("Data Komentar Publik")
-    if df is not None:
-        st.write(f"Menampilkan {len(df)} baris data dari `dataset_komentar_kinerja_prabowo.csv`.")
-        st.dataframe(df, use_container_width=True)
+    st.write(
+        "Tampilan awal diatur sebanyak 50 baris. Anda dapat mengubah jumlah baris yang "
+        "ditampilkan, menambah atau mengurangi baris, serta mengisi/mengubah nilai "
+        "Positif, Netral, dan Negatif secara langsung pada tabel di bawah."
+    )
 
-        # Cari kolom label/sentimen jika ada
-        label_col = None
-        for col in df.columns:
-            if col.lower() in ["label", "sentimen", "sentiment", "kelas"]:
-                label_col = col
-                break
+    df_saat_ini = st.session_state.df_editable
+    label_col = cari_kolom_sentimen(df_saat_ini)
 
-        if label_col:
-            st.markdown("### Distribusi Kelas Sentimen")
-            dist = df[label_col].value_counts()
-            st.bar_chart(dist)
-    else:
-        st.warning(
-            "File `dataset_komentar_kinerja_prabowo.csv` tidak ditemukan di root repository. "
-            "Pastikan nama file sudah sesuai."
+    # Kontrol jumlah baris tampilan
+    col_ctrl1, col_ctrl2, col_ctrl3 = st.columns([2, 1, 1])
+    with col_ctrl1:
+        max_baris = max(len(df_saat_ini), 1)
+        jumlah_tampil = st.number_input(
+            "Jumlah baris yang ditampilkan:",
+            min_value=1,
+            max_value=max(500, max_baris),
+            value=min(st.session_state.jumlah_baris, max(500, max_baris)),
+            step=1
         )
+        st.session_state.jumlah_baris = int(jumlah_tampil)
+    with col_ctrl2:
+        st.write("")
+        st.write("")
+        if st.button("Reset ke 50 Baris"):
+            st.session_state.jumlah_baris = 50
+            st.rerun()
+    with col_ctrl3:
+        st.write("")
+        st.write("")
+        if st.button("Reset Data Awal"):
+            st.session_state.df_editable = load_data()
+            st.session_state.jumlah_baris = 50
+            st.rerun()
+
+    # Ringkasan jumlah Positif, Netral, Negatif (diisi sendiri / mengikuti tabel)
+    st.markdown("### Ringkasan Jumlah Sentimen")
+    if label_col is not None:
+        df_ditampilkan = df_saat_ini.head(st.session_state.jumlah_baris)
+        seri_label = df_ditampilkan[label_col].astype(str).str.strip().str.lower()
+
+        jml_pos = int((seri_label == "positif").sum())
+        jml_net = int((seri_label == "netral").sum())
+        jml_neg = int((seri_label == "negatif").sum())
+
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Total Baris Ditampilkan", str(len(df_ditampilkan)))
+        m2.metric("Positif", str(jml_pos))
+        m3.metric("Netral", str(jml_net))
+        m4.metric("Negatif", str(jml_neg))
+    else:
+        st.info("Kolom label sentimen tidak terdeteksi otomatis. Pastikan ada kolom bernama Sentimen atau Label.")
+
+    st.markdown("### Tabel Data (Dapat Diedit, Tambah, dan Hapus Baris)")
+    st.caption(
+        "Gunakan ikon tambah di baris paling bawah tabel untuk menambah baris baru, "
+        "atau pilih baris lalu tekan tombol Delete pada keyboard untuk menghapus baris."
+    )
+
+    # Potong data sesuai jumlah baris yang dipilih untuk diedit
+    df_potong = df_saat_ini.head(st.session_state.jumlah_baris).copy()
+    df_sisa = df_saat_ini.iloc[st.session_state.jumlah_baris:].copy()
+
+    # Konfigurasi dropdown untuk kolom sentimen jika terdeteksi
+    column_config = {}
+    if label_col is not None:
+        column_config[label_col] = st.column_config.SelectboxColumn(
+            label_col,
+            options=["Positif", "Netral", "Negatif"],
+            required=True
+        )
+
+    edited_potong = st.data_editor(
+        df_potong,
+        num_rows="dynamic",
+        use_container_width=True,
+        column_config=column_config,
+        key="editor_dataset"
+    )
+
+    # Simpan kembali hasil edit ke session_state
+    st.session_state.df_editable = pd.concat([edited_potong, df_sisa], ignore_index=True)
+
+    # Grafik distribusi berdasarkan data yang ditampilkan
+    if label_col is not None:
+        st.markdown("### Distribusi Kelas Sentimen (Berdasarkan Baris yang Ditampilkan)")
+        seri_edit = edited_potong[label_col].astype(str).str.strip().str.lower()
+        dist_df = pd.DataFrame({
+            "Sentimen": ["Positif", "Netral", "Negatif"],
+            "Jumlah": [
+                int((seri_edit == "positif").sum()),
+                int((seri_edit == "netral").sum()),
+                int((seri_edit == "negatif").sum())
+            ]
+        }).set_index("Sentimen")
+        st.bar_chart(dist_df)
+
+    # Tombol unduh hasil perubahan ke CSV
+    csv_hasil = st.session_state.df_editable.to_csv(index=False).encode("utf-8")
+    st.download_button(
+        label="Unduh Data Hasil Edit (CSV)",
+        data=csv_hasil,
+        file_name="dataset_komentar_kinerja_prabowo_edited.csv",
+        mime="text/csv"
+    )
 
 # Tab 3: Simulasi Prediksi Sentimen
 with tab3:
@@ -131,7 +232,7 @@ with tab3:
             st.write(f"Tingkat Keyakinan (Simulasi): {confidence * 100:.1f}%")
             st.progress(confidence)
             st.caption(
-                "Catatan: inferensi langsung model penuh Qwen2.5-0.5B memerlukan RAM > 2 GB "
+                "Catatan: inferensi langsung model penuh Qwen2.5-0.5B memerlukan RAM lebih dari 2 GB "
                 "sehingga dijalankan di lingkungan CodeOcean. Halaman ini menyajikan simulasi ringan "
                 "untuk keperluan demo web."
             )
